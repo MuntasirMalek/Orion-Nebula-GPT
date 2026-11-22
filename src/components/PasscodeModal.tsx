@@ -66,7 +66,8 @@ export const PasscodeModal: React.FC<PasscodeModalProps> = ({
     // Prevents credentials from being exposed in source code
     const TIER_HASHES: Record<PasscodeTier, string> = {
       claude: "f044f74f264504e327091d03f4f3f9c8cd3fffd218423189aae9851f0fcd1dfe",
-      gpt: "58d0cc2626ab59ff50fc53a416340add5cebad8ffdcec5f07f8355d0e165b231",
+      gpt_astra: "8ded4b612e156dd0094ad99c95ea3ac1a7a4e1cb87140e92259412626dd6adc1",
+      gpt_sol: "58d0cc2626ab59ff50fc53a416340add5cebad8ffdcec5f07f8355d0e165b231",
       other: "ceaa7fee4092b9a4b9ed3ad280a61b4856de58f8d5fb2a05e15abd6cba8fd16c",
     };
     const HASH_AUTH_MASTER = "64438f4991e3b0243aefdb16d5958187303c35f08af6672b7d6f39eb4d4a96e1";

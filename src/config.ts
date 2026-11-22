@@ -10,8 +10,8 @@
  * 5. Qwen 3.8 Omni Flash (Passcode Protected unless set as DEFAULT_MODEL_ID)
  * 6. Qwen 3.8 Max (Passcode Protected unless set as DEFAULT_MODEL_ID)
  * 7. Mistral Large 3 (Passcode Protected unless set as DEFAULT_MODEL_ID)
- * 8. OpenAI GPT-6 Astra (Low, Medium, High thinking - GPT Tier)
- * 9. OpenAI GPT-6.1 Sol (Low, Medium, High thinking - GPT Tier)
+ * 8. OpenAI GPT-6 Astra (Low, Medium, High thinking - GPT-6 Astra Tier)
+ * 9. OpenAI GPT-6.1 Sol (Low, Medium, High thinking - GPT-6.1 Sol Tier)
  * 10. Anthropic Claude Opus 5.5 (Low, Medium, High thinking - Claude Tier)
  *
  * SECURITY NOTE:
@@ -100,11 +100,12 @@ export function getModelProviderUiStyle(model: Pick<ModelOption, "id" | "provide
   return PROVIDER_UI_STYLES[model.provider] || PROVIDER_UI_STYLES.OpenAI;
 }
 
-export type PasscodeTier = "claude" | "gpt" | "other";
+export type PasscodeTier = "claude" | "gpt_astra" | "gpt_sol" | "other";
 
 export const PASSCODE_STORAGE_KEYS: Record<PasscodeTier, { unlocked: string; code: string }> = {
   claude: { unlocked: "orion_v2_unlocked_claude", code: "orion_v2_code_claude" },
-  gpt: { unlocked: "orion_v2_unlocked_gpt", code: "orion_v2_code_gpt" },
+  gpt_astra: { unlocked: "orion_v2_unlocked_gpt_astra", code: "orion_v2_code_gpt_astra" },
+  gpt_sol: { unlocked: "orion_v2_unlocked_gpt", code: "orion_v2_code_gpt" },
   other: { unlocked: "orion_v2_unlocked_other", code: "orion_v2_code_other" },
 };
 
@@ -113,12 +114,11 @@ export function getModelPasscodeTier(modelId: string): PasscodeTier {
   if (normalized.includes("claude") || normalized.includes("opus")) {
     return "claude";
   }
-  if (
-    normalized.includes("gpt") ||
-    normalized.includes("astra") ||
-    normalized.includes("sol")
-  ) {
-    return "gpt";
+  if (normalized.includes("sol") || normalized.includes("6.1")) {
+    return "gpt_sol";
+  }
+  if (normalized.includes("astra") || normalized.includes("gpt")) {
+    return "gpt_astra";
   }
   return "other";
 }
@@ -198,7 +198,7 @@ const RAW_MODELS: Array<Omit<ModelOption, "requiresPasscode">> = [
     contextWindow: "128,000 Tokens",
   },
 
-  // 8. GPT-6 Astra - GPT Tier
+  // 8. GPT-6 Astra - GPT-6 Astra Tier
   {
     id: "gpt-6-astra-low",
     name: "GPT-6 Astra (Low Thinking)",
@@ -227,7 +227,7 @@ const RAW_MODELS: Array<Omit<ModelOption, "requiresPasscode">> = [
     defaultEffort: "high",
   },
 
-  // 9. GPT-6.1 Sol - GPT Tier
+  // 9. GPT-6.1 Sol - GPT-6.1 Sol Tier
   {
     id: "gpt-6.1-sol-low",
     name: "GPT-6.1 Sol (Low Thinking)",
