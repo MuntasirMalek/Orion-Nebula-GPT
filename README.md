@@ -45,7 +45,7 @@
 
 ## Overview
 
-**Orion Nebula GPT** is a high-performance web interface engineered for researchers, engineers, and AI practitioners. Designed around a decoupled, privacy-first edge architecture, it connects users with **NVIDIA Nemotron 3.5 Super VL** (unlocked out of the box for instant evaluation) alongside **OpenAI GPT-6 Astra & GPT-6.1 Sol**, **Anthropic Claude Opus 5.5**, **DeepSeek-V4.1-Flash-1017**, **GLM-5.3-Flash**, **Kimi K3.1 Pro**, **Qwen 3.8**, and **Mistral Large 3** through a low-latency **Cloudflare Workers** edge gateway.
+**Orion Nebula GPT** is a high-performance web interface engineered for researchers, engineers, and AI practitioners. Designed around a decoupled, privacy-first edge architecture, it connects users with **NVIDIA Nemotron 3.5 Super VL** (unlocked out of the box for instant evaluation) alongside **OpenAI GPT-6.2 Astra & GPT-6.2 Sol**, **Anthropic Claude Opus 5.5**, **DeepSeek-V4.1-Flash-1017**, **GLM-5.3-Flash**, **Kimi K3.1 Pro**, **Qwen 3.8**, and **Mistral Large 3** through a low-latency **Cloudflare Workers** edge gateway.
 
 The interface pairs cutting-edge AI inference capabilities with a **Raycast Pearl**-inspired aesthetic: native 4K Hubble Orion Nebula optical imagery, translucent frosted-glass panels, and responsive typography.
 
@@ -55,7 +55,7 @@ The interface pairs cutting-edge AI inference capabilities with a **Raycast Pear
 
 ### 1. Multi-Model Suite & Tiered Access Control
 - **NVIDIA Nemotron 3.5 Super VL (Default Unlocked)**: Works immediately out of the box with zero API key or passcode required for multimodal vision-language reasoning.
-- **OpenAI GPT-6 Astra & GPT-6.1 Sol**: Next-generation reasoning and multi-step cognitive planning with granular thinking depth calibration (**Low**, **Medium**, **High**).
+- **OpenAI GPT-6.2 Astra & GPT-6.2 Sol**: Next-generation reasoning and multi-step cognitive planning with granular thinking depth calibration (**Low**, **Medium**, **High**).
 - **Anthropic Claude Opus 5.5**: Flagship cognitive synthesis, code architecture analysis, and nuanced natural language comprehension.
 - **DeepSeek-V4.1-Flash-1017 & GLM-5.3-Flash**: High-speed reasoning and coding intelligence engines.
 - **Kimi K3.1 Pro**: Long-context synthesis and deep analytical reasoning engine.
@@ -98,7 +98,7 @@ flowchart LR
     end
 
     subgraph Upstream ["AI Model Engines"]
-        OAI["OpenAI GPT-6 Astra / Sol\n(/v1/responses)"]
+        OAI["OpenAI GPT-6.2 Astra / Sol\n(/v1/responses)"]
         QWEN["Qwen 3.8 Max / Omni\n(/v1/chat/completions)"]
         ANTH["Claude Opus 5.5\n(Anthropic API)"]
     end

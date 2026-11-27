@@ -34,7 +34,7 @@ export const PasscodeModal: React.FC<PasscodeModalProps> = ({
   const [isSuccess, setIsSuccess] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const modelId = targetModel?.id || "gpt-6-astra-medium";
+  const modelId = targetModel?.id || "gpt-6.2-astra-medium";
   const modelName = targetModel?.name || targetModelName || "Protected Model";
 
   useEffect(() => {

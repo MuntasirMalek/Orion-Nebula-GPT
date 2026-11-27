@@ -10,8 +10,8 @@
  * 5. Qwen 3.8 Omni Flash (Passcode Protected unless set as DEFAULT_MODEL_ID)
  * 6. Qwen 3.8 Max (Passcode Protected unless set as DEFAULT_MODEL_ID)
  * 7. Mistral Large 3 (Passcode Protected unless set as DEFAULT_MODEL_ID)
- * 8. OpenAI GPT-6 Astra (Low, Medium, High thinking - GPT-6 Astra Tier)
- * 9. OpenAI GPT-6.1 Sol (Low, Medium, High thinking - GPT-6.1 Sol Tier)
+ * 8. OpenAI GPT-6.2 Astra (Low, Medium, High thinking - GPT-6.2 Astra Tier)
+ * 9. OpenAI GPT-6.2 Sol (Low, Medium, High thinking - GPT-6.2 Sol Tier)
  * 10. Anthropic Claude Opus 5.5 (Low, Medium, High thinking - Claude Tier)
  *
  * SECURITY NOTE:
@@ -198,60 +198,60 @@ const RAW_MODELS: Array<Omit<ModelOption, "requiresPasscode">> = [
     contextWindow: "128,000 Tokens",
   },
 
-  // 8. GPT-6 Astra - GPT-6 Astra Tier
+  // 8. GPT-6.2 Astra - GPT-6.2 Astra Tier
   {
-    id: "gpt-6-astra-low",
-    name: "GPT-6 Astra (Low Thinking)",
+    id: "gpt-6.2-astra-low",
+    name: "GPT-6.2 Astra (Low Thinking)",
     tag: "OpenAI",
     provider: "OpenAI",
-    description: "OpenAI reasoning model with Low effort. Fast, token-efficient.",
+    description: "OpenAI GPT-6.2 Astra reasoning model with Low effort. Fast, token-efficient.",
     contextWindow: "128,000 Tokens",
     defaultEffort: "low",
   },
   {
-    id: "gpt-6-astra-medium",
-    name: "GPT-6 Astra (Medium Thinking)",
+    id: "gpt-6.2-astra-medium",
+    name: "GPT-6.2 Astra (Medium Thinking)",
     tag: "OpenAI",
     provider: "OpenAI",
-    description: "OpenAI premier reasoning model with Medium depth. Balanced synthesis.",
+    description: "OpenAI GPT-6.2 Astra premier reasoning model with Medium depth. Balanced synthesis.",
     contextWindow: "128,000 Tokens",
     defaultEffort: "medium",
   },
   {
-    id: "gpt-6-astra-high",
-    name: "GPT-6 Astra (High Thinking)",
+    id: "gpt-6.2-astra-high",
+    name: "GPT-6.2 Astra (High Thinking)",
     tag: "OpenAI",
     provider: "OpenAI",
-    description: "OpenAI premier reasoning model with High depth. Deep multi-step verification.",
+    description: "OpenAI GPT-6.2 Astra premier reasoning model with High depth. Deep multi-step verification.",
     contextWindow: "128,000 Tokens",
     defaultEffort: "high",
   },
 
-  // 9. GPT-6.1 Sol - GPT-6.1 Sol Tier
+  // 9. GPT-6.2 Sol - GPT-6.2 Sol Tier
   {
-    id: "gpt-6.1-sol-low",
-    name: "GPT-6.1 Sol (Low Thinking)",
+    id: "gpt-6.2-sol-low",
+    name: "GPT-6.2 Sol (Low Thinking)",
     tag: "OpenAI",
     provider: "OpenAI",
-    description: "Next-gen GPT-6.1 Sol with Low reasoning effort. Ultra-responsive intelligence.",
+    description: "Next-gen GPT-6.2 Sol with Low reasoning effort. Ultra-responsive intelligence.",
     contextWindow: "128,000 Tokens",
     defaultEffort: "low",
   },
   {
-    id: "gpt-6.1-sol-medium",
-    name: "GPT-6.1 Sol (Medium Thinking)",
+    id: "gpt-6.2-sol-medium",
+    name: "GPT-6.2 Sol (Medium Thinking)",
     tag: "OpenAI",
     provider: "OpenAI",
-    description: "Next-gen GPT-6.1 Sol premier reasoning model with Medium depth. High-accuracy cognitive synthesis.",
+    description: "Next-gen GPT-6.2 Sol premier reasoning model with Medium depth. High-accuracy cognitive synthesis.",
     contextWindow: "128,000 Tokens",
     defaultEffort: "medium",
   },
   {
-    id: "gpt-6.1-sol-high",
-    name: "GPT-6.1 Sol (High Thinking)",
+    id: "gpt-6.2-sol-high",
+    name: "GPT-6.2 Sol (High Thinking)",
     tag: "OpenAI",
     provider: "OpenAI",
-    description: "Next-gen GPT-6.1 Sol premier reasoning model with High depth. Deep multi-step verification.",
+    description: "Next-gen GPT-6.2 Sol premier reasoning model with High depth. Deep multi-step verification.",
     contextWindow: "128,000 Tokens",
     defaultEffort: "high",
   },

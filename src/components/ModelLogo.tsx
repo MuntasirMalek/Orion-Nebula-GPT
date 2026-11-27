@@ -17,7 +17,7 @@ export interface ModelLogoProps {
  * 6. Mistral AI: Official warm orange rounded square tile with white cascading Mistral blocks
  * 7. Alibaba Qwen: Official royal violet rounded squircle tile with white Qwen Mobius loop (centered)
  * 8. Meta AI: Official electric blue rounded squircle tile with white Meta infinity ribbon
- * 9. GPT-6 Astra / OpenAI: Official emerald green & white badge with white OpenAI vortex knot centered
+ * 9. GPT-6.2 Astra / GPT-6.2 Sol / OpenAI: Official emerald green & white badge with white OpenAI vortex knot centered
  */
 export const ModelLogo: React.FC<ModelLogoProps> = ({
   modelId = "",
@@ -230,7 +230,7 @@ export const ModelLogo: React.FC<ModelLogoProps> = ({
     );
   }
 
-  // 6. GPT-6 Astra / OpenAI / ChatGPT (Official green and white OpenAI badge matching user screenshot)
+  // 9. GPT-6.2 Astra / GPT-6.2 Sol / OpenAI / ChatGPT (Official green and white OpenAI badge matching user screenshot)
   return (
     <svg
       width={size}
