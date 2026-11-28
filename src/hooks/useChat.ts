@@ -40,14 +40,21 @@ export function useChat() {
   const [isStreaming, setIsStreaming] = useState<boolean>(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  // Auto-migrate legacy cached prompt and active default model whenever DEFAULT_MODEL_ID changes
+  // Auto-migrate legacy cached prompt, default Bengali system prompt, and active default model whenever DEFAULT_MODEL_ID changes
   useEffect(() => {
-    if (
-      settings.systemPrompt &&
+    const isLegacyPrompt =
+      Boolean(settings.systemPrompt) &&
       settings.systemPrompt.includes("You are a premier") &&
-      settings.systemPrompt.includes("intelligence model")
-    ) {
-      setSettings((prev) => ({ ...prev, systemPrompt: "" }));
+      settings.systemPrompt.includes("intelligence model");
+    const promptMigrationKey = "orion_default_prompt_bn_v1_applied";
+    const needsPromptMigration = !localStorage.getItem(promptMigrationKey);
+
+    if (needsPromptMigration) {
+      localStorage.setItem(promptMigrationKey, "true");
+    }
+
+    if (isLegacyPrompt || (needsPromptMigration && (!settings.systemPrompt || !settings.systemPrompt.trim()))) {
+      setSettings((prev) => ({ ...prev, systemPrompt: DEFAULT_SYSTEM_PROMPT }));
     }
     if (settings.backendUrl !== DEFAULT_BACKEND_URL) {
       setSettings((prev) => ({

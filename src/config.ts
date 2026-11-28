@@ -344,4 +344,5 @@ export function isModelUnlocked(modelId: string, _effort?: string): boolean {
 // Permanent hardcoded Cloudflare Worker proxy gateway
 export const DEFAULT_BACKEND_URL = "https://orion-nebula-gateway.alanturing197811.workers.dev";
 
-export const DEFAULT_SYSTEM_PROMPT = "";
+export const DEFAULT_SYSTEM_PROMPT =
+  "Always respond in Bengali as the default language and switch to English only upon direct request.";

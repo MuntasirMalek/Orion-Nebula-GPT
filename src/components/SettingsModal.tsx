@@ -21,8 +21,8 @@ interface SettingsModalProps {
 
 const sanitizeSystemPrompt = (prompt?: string): string =>
   prompt?.includes("You are a premier") && prompt?.includes("intelligence model")
-    ? ""
-    : prompt || "";
+    ? DEFAULT_SYSTEM_PROMPT
+    : prompt ?? DEFAULT_SYSTEM_PROMPT;
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   isOpen,
@@ -184,7 +184,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 type="button"
                 onClick={() => setSystemPrompt("")}
                 className="text-[10px] text-slate-500 hover:text-cyan-700 flex items-center gap-1 cursor-pointer"
-                title="Clear to blank (native model default)"
+                title="Clear system instructions"
               >
                 <RotateCcw className="w-2.5 h-2.5" />
                 Clear
@@ -263,7 +263,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               value={systemPrompt}
               onChange={(e) => setSystemPrompt(e.target.value)}
               rows={3}
-              placeholder="Blank by default (pure native model). You can optionally enter custom instructions, style constraints, or pick a study persona above..."
+              placeholder="Enter custom system instructions, language preferences, or pick a study persona above..."
               className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-600 resize-none font-sans leading-relaxed"
             />
           </div>
