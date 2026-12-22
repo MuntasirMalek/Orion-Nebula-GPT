@@ -3,7 +3,7 @@
  * Only DEFAULT_MODEL_ID is unlocked by default without a passcode.
  * Changing DEFAULT_MODEL_ID automatically unlocks only that model and keeps all others locked.
  * Supports:
- * 1. DeepSeek-V4.1-Flash-1017 (Passcode Protected unless set as DEFAULT_MODEL_ID)
+ * 1. Deepseek-v4.1-flash (Passcode Protected unless set as DEFAULT_MODEL_ID)
  * 2. GLM-5.3-Flash (Passcode Protected unless set as DEFAULT_MODEL_ID)
  * 3. Kimi K3.1 Pro (Passcode Protected unless set as DEFAULT_MODEL_ID)
  * 4. Nemotron 3.5 Super VL (Default / Unlocked)
@@ -128,10 +128,10 @@ export function getModelPasscodeTier(modelId: string): PasscodeTier {
 export const DEFAULT_MODEL_ID = "nvidia/nemotron-3.5-super-vl:free";
 
 const RAW_MODELS: Array<Omit<ModelOption, "requiresPasscode">> = [
-  // 1. DeepSeek-V4.1-Flash-1017
+  // 1. Deepseek-v4.1-flash
   {
-    id: "deepseek/deepseek-v4.1-flash-1017",
-    name: "DeepSeek-V4.1-Flash-1017",
+    id: "deepseek-v4.1-flash",
+    name: "Deepseek-v4.1-flash",
     tag: "DeepSeek",
     provider: "DeepSeek",
     description: "High-speed DeepSeek V4.1 reasoning and code intelligence engine.",

@@ -9,7 +9,7 @@ export interface ModelLogoProps {
 
 /**
  * High-fidelity, 100% authentic official branded badge tiles matching official platforms:
- * 1. DeepSeek-V4.1-Flash-1017: Official cobalt blue circular badge with white leaping whale inside
+ * 1. Deepseek-v4.1-flash: Official cobalt blue circular badge with white leaping whale inside
  * 2. Opus 5.5 / Claude: Official terracotta/clay rounded square badge with white Claude sunburst inside
  * 3. Zhipu AI GLM-5.3-Flash: Official dark squircle badge with white stylized Z
  * 4. Moonshot AI Kimi K3.1 Pro: Official obsidian rounded squircle badge with crisp white crescent moon & star mark

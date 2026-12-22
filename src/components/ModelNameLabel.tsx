@@ -15,7 +15,7 @@ export function getShortModelName(name: string): string {
   }
 
   // 2. Models without parentheses: compact labels for mobile pills
-  if (name.includes("DeepSeek-V4.1-Flash-1017") || name.includes("DeepSeek V4")) return "DeepSeek V4.1";
+  if (name.toLowerCase().includes("deepseek-v4.1-flash") || name.toLowerCase().includes("deepseek v4")) return "Deepseek-v4.1";
   if (name.includes("GLM-5.3")) return "GLM-5.3";
   if (name.includes("Kimi K3.1")) return "Kimi K3.1";
   if (name.includes("Nemotron 3.5")) return "Nemotron 3.5";
